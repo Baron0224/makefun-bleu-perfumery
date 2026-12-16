@@ -131,6 +131,11 @@ def main():
                   "(1:4)", "inner forearm", "24 hours",
                   "redness or itching"):
         assert token in ENTRY, token
+    # Steps run in measuring order, patch test last (criterion 3):
+    order = [ENTRY.index(t) for t in ("Tare a beaker", "Funnel into bottle",
+                                      "Macerate 10 days", "Patch test:")]
+    assert order == sorted(order), order
+    assert "15ml amber spray" in ENTRY and "Label/date" in ENTRY
     # v2 dilution stays cut (off-brief claims):
     assert "4-6h" not in ENTRY and "Fix:" not in ENTRY
     assert ENTRY.endswith("Citrus-mint first, woody drydown after.")
